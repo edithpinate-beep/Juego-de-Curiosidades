@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oráculo: Mito o Realidad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap');
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .diploma-gold {
+            background: linear-gradient(135deg, rgba(250, 204, 21, 0.15), rgba(250, 204, 21, 0.05));
+            border: 2px solid rgba(250, 204, 21, 0.5);
+            box-shadow: 0 0 40px rgba(250, 204, 21, 0.3);
+        }
+        .diploma-silver {
+            background: linear-gradient(135deg, rgba(156, 163, 175, 0.15), rgba(156, 163, 175, 0.05));
+            border: 2px solid rgba(156, 163, 175, 0.5);
+            box-shadow: 0 0 40px rgba(156, 163, 175, 0.3);
+        }
+        .diploma-bronze {
+            background: linear-gradient(135deg, rgba(180, 83, 9, 0.15), rgba(180, 83, 9, 0.05));
+            border: 2px solid rgba(180, 83, 9, 0.5);
+            box-shadow: 0 0 40px rgba(180, 83, 9, 0.3);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes slideIn {
+            0% { transform: translateX(100%); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        .slide-in {
+            animation: slideIn 0.4s ease-out forwards;
+        }
+
+        .btn-hover-effect {
+            transition: all 0.3s ease;
+        }
+        .btn-hover-effect:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 relative">
+
+    <!-- Background decorative elements -->
+    <div class="fixed top-[-10%] left-[-10%] w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-96 h-96 bg-cyan-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 z-0"></div>
+
+    <main class="z-10 w-full max-w-xl flex flex-col items-center">
+        
+        <!-- Header -->
+        <div class="text-center mb-6 floating">
+            <h1 class="text-5xl font-black mb-2 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-purple-500">
+                Mito o Realidad
+            </h1>
+            <p class="text-gray-300 font-medium tracking-wide">El juego de la verdad absoluta</p>
+        </div>
+
+        <!-- App Container -->
+        <div class="w-full glass-card rounded-3xl p-6 sm:p-8 flex flex-col items-center relative overflow-hidden min-h-[400px] justify-center">
+            
+            <!-- PANTALLA DE INICIO -->
+            <div id="start-screen" class="w-full flex flex-col items-center text-center transition-opacity duration-300">
+                <div class="text-6xl mb-6">🔮</div>
+                <h2 class="text-2xl font-bold mb-4 text-white">¿Qué tan sabio eres?</h2>
+                <p class="text-gray-300 mb-8 leading-relaxed">
+                    Enfrentarás 10 afirmaciones de distintas categorías. Tu misión es decidir si son un <b>Mito</b> (falso) o una <b>Realidad</b> (verdadero). Al final te entregaremos tu diploma oficial.
+                </p>
+                <button onclick="startGame()" class="btn-hover-effect bg-gradient-to-r from-purple-500 to-indigo-600 px-8 py-4 rounded-2xl font-bold text-xl shadow-lg shadow-purple-500/30 flex items-center gap-3 w-full justify-center">
+                    <span>▶️</span> Empezar el Reto
+                </button>
+            </div>
+
+            <!-- PANTALLA DE JUEGO (Preguntas) -->
+            <div id="game-screen" class="w-full hidden flex-col items-center text-center">
+                
+                <div class="w-full flex justify-between items-center mb-6">
+                    <span id="question-counter" class="bg-indigo-900/50 text-indigo-200 px-4 py-1 rounded-full text-sm font-bold border border-indigo-500/30">
+                        Pregunta 1/10
+                    </span>
+                    <span id="category-badge" class="flex items-center gap-2 text-sm font-bold text-gray-300 uppercase tracking-wider">
+                        <span id="cat-icon">🏛️</span> <span id="cat-name">Historia</span>
+                    </span>
+                </div>
+
+                <div class="w-full bg-white/5 border border-white/10 rounded-2xl p-6 mb-8 min-h-[120px] flex items-center justify-center">
+                    <p id="statement-text" class="text-2xl font-semibold leading-snug text-white">
+                        <!-- La afirmación va aquí -->
+                    </p>
+                </div>
+
+                <div class="flex w-full gap-4">
+                    <button onclick="checkAnswer(false)" class="flex-1 btn-hover-effect bg-rose-500/20 hover:bg-rose-500/40 border border-rose-500/50 text-rose-200 py-4 rounded-2xl font-bold text-lg flex flex-col items-center justify-center gap-1 transition-colors">
+                        <span class="text-3xl">🤥</span> Mito
+                    </button>
+                    <button onclick="checkAnswer(true)" class="flex-1 btn-hover-effect bg-emerald-500/20 hover:bg-emerald-500/40 border border-emerald-500/50 text-emerald-200 py-4 rounded-2xl font-bold text-lg flex flex-col items-center justify-center gap-1 transition-colors">
+                        <span class="text-3xl">✅</span> Realidad
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANTALLA DE FEEDBACK (Respuesta) -->
+            <div id="feedback-screen" class="w-full hidden flex-col items-center text-center">
+                <div id="feedback-icon" class="text-6xl mb-2 animate-bounce">✨</div>
+                <h2 id="feedback-title" class="text-3xl font-bold mb-6">¡Correcto!</h2>
+                
+                <div class="w-full glass rounded-2xl p-6 mb-8 text-left border-l-4" id="feedback-box">
+                    <span class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1 block">La verdad es que...</span>
+                    <p id="explanation-text" class="text-lg text-white leading-relaxed">
+                        <!-- Explicación -->
+                    </p>
+                </div>
+
+                <button onclick="nextQuestion()" class="btn-hover-effect bg-white text-indigo-900 px-8 py-4 rounded-2xl font-bold text-lg shadow-lg flex items-center gap-3 w-full justify-center hover:bg-gray-200 transition-colors">
+                    Siguiente Pregunta <span>👉</span>
+                </button>
+            </div>
+
+            <!-- PANTALLA DE RESULTADOS (Diploma) -->
+            <div id="results-screen" class="w-full hidden flex-col items-center text-center">
+                <h2 class="text-2xl font-bold mb-4 text-white">Análisis completado</h2>
+                
+                <!-- El Diploma -->
+                <div id="diploma-card" class="w-full rounded-2xl p-8 mb-6 relative overflow-hidden flex flex-col items-center justify-center">
+                    <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
+                    
+                    <span class="text-sm font-bold uppercase tracking-widest text-gray-300 mb-2 z-10">Diploma Oficial</span>
+                    <h3 id="diploma-title" class="text-3xl font-black mb-2 z-10 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
+                        <!-- Título (Ej: Sabio) -->
+                    </h3>
+                    
+                    <div class="text-5xl font-black my-4 z-10 drop-shadow-lg" id="score-display">
+                        8/10
+                    </div>
+                    
+                    <p id="diploma-description" class="text-md text-gray-200 z-10 font-medium italic px-4">
+                        <!-- Resumen del desempeño -->
+                    </p>
+                </div>
+
+                <button onclick="resetGame()" class="btn-hover-effect glass px-8 py-3 rounded-xl font-bold text-white flex items-center gap-2 hover:bg-white/10 transition-colors">
+                    <span>🔄</span> Volver a Jugar
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // --- BASE DE DATOS DE PREGUNTAS (10 Categorías distintas) ---
+        const questions = [
+            {
+                category: "Historia",
+                icon: "🏛️",
+                statement: "Los vikingos usaban cascos con cuernos en las batallas.",
+                isReality: false,
+                explanation: "Nunca usaron cascos con cuernos. Esa imagen fue inventada en el siglo XIX por el diseñador de vestuario Carl Emil Doepler para una ópera de Richard Wagner."
+            },
+            {
+                category: "Ciencia",
+                icon: "⚡",
+                statement: "Los rayos nunca caen dos veces en el mismo lugar.",
+                isReality: false,
+                explanation: "Es falso. Los rayos suelen buscar los puntos más altos. El Empire State Building en Nueva York recibe alrededor de 25 impactos de rayo cada año."
+            },
+            {
+                category: "Animales",
+                icon: "🐂",
+                statement: "Los toros se enfurecen al ver el color rojo.",
+                isReality: false,
+                explanation: "Los toros son dicrómatas (tienen una forma de daltonismo) y no pueden distinguir el color rojo. Lo que los altera es el movimiento brusco de la capa del torero."
+            },
+            {
+                category: "Comida",
+                icon: "🥕",
+                statement: "Comer zanahorias mejora la visión en la oscuridad.",
+                isReality: false,
+                explanation: "Es un mito inventado por el gobierno británico durante la Segunda Guerra Mundial para ocultar a los alemanes que habían inventado el radar para detectar aviones de noche."
+            },
+            {
+                category: "Deporte",
+                icon: "🏅",
+                statement: "En los primeros Juegos Olímpicos de la antigua Grecia, los atletas competían completamente desnudos.",
+                isReality: true,
+                explanation: "La palabra 'gimnasia' proviene del griego 'gymnos', que significa 'desnudo'. Competían sin ropa para mostrar la belleza del cuerpo humano como tributo a los dioses."
+            },
+            {
+                category: "Cómic",
+                icon: "🕷️",
+                statement: "Spider-Man fue rechazado inicialmente por su editor porque 'a la gente le dan asco las arañas'.",
+                isReality: true,
+                explanation: "Martin Goodman (editor de Marvel) le dijo a Stan Lee que era una pésima idea porque la gente odiaba las arañas y un adolescente solo podía ser el compañero del héroe, no el protagonista."
+            },
+            {
+                category: "Artista",
+                icon: "🎨",
+                statement: "Vincent van Gogh se cortó la oreja entera y se la envió a una mujer.",
+                isReality: false,
+                explanation: "Solo se cortó una parte del lóbulo de la oreja izquierda durante una crisis nerviosa, no la oreja completa. Sí se la entregó a una mujer que trabajaba en un burdel."
+            },
+            {
+                category: "Música",
+                icon: "🎼",
+                statement: "El famoso compositor Wolfgang Amadeus Mozart odiaba el sonido de la flauta.",
+                isReality: true,
+                explanation: "A pesar de componer la famosa 'Flauta Mágica', Mozart escribió en sus cartas que le desagradaba el instrumento porque, en su época, era muy difícil de afinar correctamente."
+            },
+            {
+                category: "Disney",
+                icon: "🐭",
+                statement: "El nombre original que Walt Disney le puso a Mickey Mouse era 'Mortimer Mouse'.",
+                isReality: true,
+                explanation: "Walt Disney lo bautizó Mortimer, pero su esposa Lillian le dijo que sonaba muy pretencioso y deprimente. Ella sugirió el nombre 'Mickey', que sonaba más amigable."
+            },
+            {
+                category: "Espacio",
+                icon: "🚀",
+                statement: "La Gran Muralla China es la única estructura humana visible desde el espacio a simple vista.",
+                isReality: false,
+                explanation: "Es completamente falso. Los astronautas de las misiones Apolo confirmaron que no se ve a simple vista, ya que se confunde con el color de la tierra circundante."
+            }
+        ];
+
+        // Variables de estado del juego
+        let currentIndex = 0;
+        let score = 0;
+
+        // Referencias del DOM
+        const screens = {
+            start: document.getElementById('start-screen'),
+            game: document.getElementById('game-screen'),
+            feedback: document.getElementById('feedback-screen'),
+            results: document.getElementById('results-screen')
+        };
+
+        function hideAllScreens() {
+            Object.values(screens).forEach(screen => {
+                screen.classList.add('hidden');
+                screen.classList.remove('flex', 'slide-in');
+            });
+        }
+
+        function startGame() {
+            currentIndex = 0;
+            score = 0;
+            loadQuestion();
+            hideAllScreens();
+            screens.game.classList.remove('hidden');
+            screens.game.classList.add('flex', 'slide-in');
+        }
+
+        function loadQuestion() {
+            const q = questions[currentIndex];
+            
+            document.getElementById('question-counter').innerText = `Pregunta ${currentIndex + 1}/${questions.length}`;
+            document.getElementById('cat-icon').innerText = q.icon;
+            document.getElementById('cat-name').innerText = q.category;
+            document.getElementById('statement-text').innerText = `"${q.statement}"`;
+        }
+
+        function checkAnswer(userGuess) {
+            const q = questions[currentIndex];
+            const isCorrect = userGuess === q.isReality;
+            
+            if (isCorrect) score++;
+
+            // Configurar pantalla de feedback
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackBox = document.getElementById('feedback-box');
+            
+            document.getElementById('explanation-text').innerText = q.explanation;
+
+            if (isCorrect) {
+                feedbackTitle.innerText = "¡Correcto!";
+                feedbackTitle.className = "text-3xl font-bold mb-6 text-emerald-400";
+                feedbackIcon.innerText = "🎉";
+                feedbackBox.style.borderColor = "#10b981"; // emerald
+            } else {
+                feedbackTitle.innerText = "¡Incorrecto!";
+                feedbackTitle.className = "text-3xl font-bold mb-6 text-rose-400";
+                feedbackIcon.innerText = "❌";
+                feedbackBox.style.borderColor = "#f43f5e"; // rose
+            }
+
+            hideAllScreens();
+            screens.feedback.classList.remove('hidden');
+            screens.feedback.classList.add('flex', 'slide-in');
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            
+            if (currentIndex < questions.length) {
+                loadQuestion();
+                hideAllScreens();
+                screens.game.classList.remove('hidden');
+                screens.game.classList.add('flex', 'slide-in');
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            const diplomaCard = document.getElementById('diploma-card');
+            const titleEl = document.getElementById('diploma-title');
+            const descEl = document.getElementById('diploma-description');
+            
+            document.getElementById('score-display').innerText = `${score}/10`;
+
+            // Reset classes
+            diplomaCard.className = "w-full rounded-2xl p-8 mb-6 relative overflow-hidden flex flex-col items-center justify-center";
+
+            if (score >= 9) {
+                diplomaCard.classList.add('diploma-gold');
+                titleEl.innerText = "Sabio del Universo 👑";
+                descEl.innerText = "¡Increíble! Tu conocimiento de datos curiosos es tan vasto que podrías reemplazar a Google. Nadie te engaña.";
+                titleEl.className = "text-3xl font-black mb-2 z-10 bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 to-yellow-600";
+            } else if (score >= 6) {
+                diplomaCard.classList.add('diploma-silver');
+                titleEl.innerText = "Curioso Prometedor 🕵️‍♂️";
+                descEl.innerText = "Bastante bien. Sabes diferenciar la realidad de la ficción la mayoría de las veces. Tienes buen instinto.";
+                titleEl.className = "text-3xl font-black mb-2 z-10 bg-clip-text text-transparent bg-gradient-to-r from-gray-200 to-gray-400";
+            } else {
+                diplomaCard.classList.add('diploma-bronze');
+                titleEl.innerText = "Víctima de las Fake News 🤡";
+                descEl.innerText = "¡Uy! Has vivido creyendo muchas mentiras. Pero tranquilo, hoy te vas de aquí siendo un poco más sabio.";
+                titleEl.className = "text-3xl font-black mb-2 z-10 bg-clip-text text-transparent bg-gradient-to-r from-orange-300 to-orange-600";
+            }
+
+            hideAllScreens();
+            screens.results.classList.remove('hidden');
+            screens.results.classList.add('flex', 'slide-in');
+        }
+
+        function resetGame() {
+            hideAllScreens();
+            screens.start.classList.remove('hidden');
+            screens.start.classList.add('flex');
+        }
+    </script>
+</body>
+</html>
